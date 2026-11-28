@@ -47,14 +47,14 @@ for (const t of ['users', 'classes']) { try { db.exec(`ALTER TABLE ${t} ADD COLU
 db.exec('CREATE TABLE IF NOT EXISTS usage(day TEXT PRIMARY KEY, n INTEGER DEFAULT 0)');
 db.exec('CREATE TABLE IF NOT EXISTS consent_log(id INTEGER PRIMARY KEY, k TEXT, event TEXT, at INTEGER, policy TEXT)');
 db.exec("CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, ref TEXT, q TEXT, why TEXT, n INTEGER DEFAULT 1, ts INTEGER, status TEXT DEFAULT 'open', closed INTEGER)");
-// Retention the privacy policy promises: consent records 3 years, closed mistake reports 1 year (also checked when used)
-X('DELETE FROM consent_log WHERE at<?', Date.now() - 3 * 365 * 864e5); X("DELETE FROM reports WHERE status!='open' AND closed<?", Date.now() - 365 * 864e5);
 db.exec('CREATE TABLE IF NOT EXISTS awards(id INTEGER PRIMARY KEY, class_id INTEGER, user_id INTEGER, gems INTEGER, reason TEXT, ts INTEGER, claimed INTEGER DEFAULT 0)');
 try { db.exec('ALTER TABLE awards ADD COLUMN pet TEXT'); } catch { /* already there */ }
 db.exec("CREATE TABLE IF NOT EXISTS class_maps(id INTEGER PRIMARY KEY, class_id INTEGER, author_id INTEGER, data TEXT, likes TEXT DEFAULT '[]', plays INTEGER DEFAULT 0, ts INTEGER)");
 const Q = (sql, ...p) => db.prepare(sql).all(...p);
 const Q1 = (sql, ...p) => db.prepare(sql).get(...p);
 const X = (sql, ...p) => db.prepare(sql).run(...p);
+// Retention the privacy policy promises: consent records 3 years, closed mistake reports 1 year (also checked when used)
+X('DELETE FROM consent_log WHERE at<?', Date.now() - 3 * 365 * 864e5); X("DELETE FROM reports WHERE status!='open' AND closed<?", Date.now() - 365 * 864e5);
 const getS = (k, d) => { const r = Q1('SELECT value FROM settings WHERE key=?', k); return r ? JSON.parse(r.value) : d; };
 const setS = (k, v) => X('INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value', k, JSON.stringify(v));
 const DEF = {
