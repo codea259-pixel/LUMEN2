@@ -47,6 +47,8 @@ for (const t of ['users', 'classes']) { try { db.exec(`ALTER TABLE ${t} ADD COLU
 db.exec('CREATE TABLE IF NOT EXISTS usage(day TEXT PRIMARY KEY, n INTEGER DEFAULT 0)');
 db.exec('CREATE TABLE IF NOT EXISTS consent_log(id INTEGER PRIMARY KEY, k TEXT, event TEXT, at INTEGER, policy TEXT)');
 db.exec("CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, ref TEXT, q TEXT, why TEXT, n INTEGER DEFAULT 1, ts INTEGER, status TEXT DEFAULT 'open', closed INTEGER)");
+// Retention the privacy policy promises: consent records 3 years, closed mistake reports 1 year (also checked when used)
+X('DELETE FROM consent_log WHERE at<?', Date.now() - 3 * 365 * 864e5); X("DELETE FROM reports WHERE status!='open' AND closed<?", Date.now() - 365 * 864e5);
 db.exec('CREATE TABLE IF NOT EXISTS awards(id INTEGER PRIMARY KEY, class_id INTEGER, user_id INTEGER, gems INTEGER, reason TEXT, ts INTEGER, claimed INTEGER DEFAULT 0)');
 try { db.exec('ALTER TABLE awards ADD COLUMN pet TEXT'); } catch { /* already there */ }
 db.exec("CREATE TABLE IF NOT EXISTS class_maps(id INTEGER PRIMARY KEY, class_id INTEGER, author_id INTEGER, data TEXT, likes TEXT DEFAULT '[]', plays INTEGER DEFAULT 0, ts INTEGER)");
@@ -154,8 +156,9 @@ route('POST', '/api/signup', (c, res) => {
   if (Q1('SELECT 1 FROM users WHERE username=?', username) || Q1('SELECT 1 FROM users WHERE display=?', display)) throw new E(409, 'That username or display name is taken.');
   let u = createUser({ username, display, email, role, password });
   if (under13) { X('UPDATE users SET under13=1, parent_email=? WHERE id=?', parentEmail, u.id); u = Q1('SELECT * FROM users WHERE id=?', u.id);
-    // a record that a parent ticked the permission box: a one-way code for the account, no name or email (kept 3 years)
-    X('INSERT INTO consent_log(k,event,at,policy) VALUES(?,?,?,?)', crypto.createHash('sha256').update('bose-consent:' + u.id).digest('hex').slice(0, 16), 'parent ticked the box at sign-up', Date.now(), CONSENT_POLICY);
+    // a record that a parent ticked the permission box: a keyed code (the server's secret, the account and its creation time),
+    // no name or email; once the account is deleted it can't be matched to anyone (kept 3 years)
+    X('INSERT INTO consent_log(k,event,at,policy) VALUES(?,?,?,?)', crypto.createHmac('sha256', SECRET).update('consent:' + u.id + ':' + u.created).digest('hex').slice(0, 16), 'parent ticked the box at sign-up', Date.now(), CONSENT_POLICY);
     X('DELETE FROM consent_log WHERE at<?', Date.now() - 3 * 365 * 864e5); }
   res.cookie = mkTok(u.id); return userOut(u);
 });
@@ -362,13 +365,13 @@ route('GET', '/api/owner/backup', c => { need(c, c.u.role === 'owner'); const da
   data.users = data.users.map(({ hash, salt, ...u }) => u); return { app: 'Bose Academy', kind: 'server', exported: new Date().toISOString(), data }; });
 // Reported mistakes in questions: what was reported and why, never who reported it. The owner marks each one fixed or
 // not a mistake; the owner console shows how long fixes take.
-const CONSENT_POLICY = '2026-11-24';
+const CONSENT_POLICY = '2026-11-28';
 const REPORT_WHY = ['wrong answer', 'confusing', 'typo', 'other'];
 route('POST', '/api/reports', c => { need(c); limit('rp' + c.u.id, 20, 864e5);
-  const ref = str(c.body.ref, 2, 80), q = str(c.body.q, 2, 400), why = String(c.body.why || '');
+  const ref = str(c.body.ref, 2, 80), q = str(c.body.q, 2, 400), why = String(c.body.why || ''); if (S('block').some(b => b && new RegExp('\\b' + b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(q))) throw new E(400, 'Could not send the report.');
   if (!/^[\w.:-]+$/.test(ref) || !REPORT_WHY.includes(why)) throw new E(400, 'Choose what is wrong.');
   const open = Q1("SELECT id FROM reports WHERE ref=? AND q=? AND why=? AND status='open'", ref, q, why);
-  if (open) X('UPDATE reports SET n=n+1 WHERE id=?', open.id); else X('INSERT INTO reports(ref,q,why,ts) VALUES(?,?,?,?)', ref, q, why, Date.now());
+  if (open) X('UPDATE reports SET n=n+1 WHERE id=?', open.id); else X('INSERT INTO reports(ref,q,why,ts) VALUES(?,?,?,?)', ref, q, why, Math.floor(Date.now() / 36e5) * 36e5); // to the hour: can't be matched to a learner's activity
   return { ok: true }; });
 route('GET', '/api/owner/reports', c => { need(c, c.u.role === 'owner'); X("DELETE FROM reports WHERE status!='open' AND closed<?", Date.now() - 365 * 864e5); return { reports: Q('SELECT * FROM reports ORDER BY (status=\'open\') DESC, ts DESC LIMIT 500') }; });
 route('POST', '/api/owner/reports/:id', c => { need(c, c.u.role === 'owner'); const st = String(c.body.status || '');

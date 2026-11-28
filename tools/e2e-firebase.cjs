@@ -280,12 +280,18 @@ const errs = [], ok = s => console.log('✓', s);
 
   // The consent record: events with a one-way code, no names or emails; nobody but the owner can read it, and nobody can change it
   { const cl = await o.evaluate(async () => { const s = await firebase.app().firestore().collection('consentLog').get(), d = s.docs.map(x => x.data());
-      return { n: d.length, events: [...new Set(d.map(x => x.event))].sort().join(','), keys: [...new Set(d.flatMap(x => Object.keys(x)))].sort().join(','), noEmail: !JSON.stringify(d).includes('@') } });
+      return { n: d.length, events: [...new Set(d.map(x => x.event))].sort().join(','), counts: Object.entries(d.reduce((m, x) => (m[x.event] = (m[x.event] || 0) + 1, m), {})).map(([e, n]) => e + ' x' + n).sort().join(', '), keys: [...new Set(d.flatMap(x => Object.keys(x)))].sort().join(','), noEmail: !JSON.stringify(d).includes('@') } });
     const kr = await k3.evaluate(async () => { const db = firebase.app().firestore(), out = {}; const tryIt = async (k, fn) => { try { await fn(); out[k] = 'ALLOWED' } catch (e) { out[k] = 'blocked' } };
       await tryIt('read', () => db.collection('consentLog').get()); await tryIt('owner-only event', () => db.collection('consentLog').add({ k: '0123456789abcdef', event: 'expired', at: Date.now(), policy: 'x' }));
-      await tryIt('extra field', () => db.collection('consentLog').add({ k: '0123456789abcdef', event: 'asked', at: Date.now(), policy: 'x', email: 'a@b.c' })); return out });
-    if (!cl.n || !/asked/.test(cl.events) || !/expired/.test(cl.events) || cl.keys !== 'at,event,k,policy' || !cl.noEmail || Object.values(kr).some(v => v !== 'blocked')) throw new Error('consent log: ' + JSON.stringify({ cl, kr }));
-    ok(`consent record: ${cl.n} events (${cl.events}), fields ${cl.keys}, no emails; learner can't read it, add owner events or extra fields`) }
+      await tryIt('extra field', () => db.collection('consentLog').add({ k: '0123456789abcdef', event: 'asked', at: Date.now(), policy: 'x', email: 'a@b.c' }));
+      await tryIt('someone else\'s code', () => db.collection('consentLog').add({ k: '0123456789abcdef', event: 'asked', at: Date.now(), policy: 'x' }));
+      await tryIt('backdated', () => db.collection('consentLog').add({ k: '0123456789abcdef', event: 'granted', at: 5, policy: 'x' }));
+      await tryIt('read sign-ins to remove', () => db.collection('authCleanup').get()); return out });
+    if (!cl.n || !/asked x[3-9]/.test(cl.counts) || !/expired/.test(cl.events) || cl.keys !== 'at,event,k,policy' || !cl.noEmail || Object.values(kr).some(v => v !== 'blocked')) throw new Error('consent log: ' + JSON.stringify({ cl, kr }));
+    const ac = await o.evaluate(() => FBM.api('GET', '/api/owner/auth-cleanup')); if (!ac.uids.length) throw new Error('auth cleanup list is empty after a parent deleted a child');
+    const old = await o.evaluate(async () => { const s = await firebase.app().firestore().collection('consentLog').limit(1).get(); try { await s.docs[0].ref.delete(); return 'ALLOWED' } catch (e) { return 'blocked' } });
+    if (old !== 'blocked') throw new Error('owner could delete a consent record younger than 3 years');
+    ok(`consent record: ${cl.n} events (${cl.counts}), fields ${cl.keys}, no emails; learner can't read it, forge another code, backdate or add owner events; owner can't delete recent ones; ${ac.uids.length} sign-in(s) listed for removal`) }
   // Reported mistakes: a learner can send one (what and why only) but not read them; the owner lists them and marks them fixed
   { const rr = await k3.evaluate(async () => { const out = {}; await FBM.api('POST', '/api/reports', { ref: 'math-3-1-L1:1', q: 'Which shows 3 groups of 4? Key: 4 + 4 + 4', why: 'wrong answer' }); out.sent = 'ok';
       const db = firebase.app().firestore(); try { await db.collection('reports').get(); out.read = 'ALLOWED' } catch (e) { out.read = 'blocked' }

@@ -37,7 +37,7 @@ const FBM=(()=>{
   /* Learners under 13 who sign up themselves need a parent's OK by email (COPPA). The sign-up sends the parent a
      sign-in link; only someone signed in with that verified email can answer, in consents/{uid} (see firestore.rules).
      Until then progress is kept on this device. Teacher-made logins count as the school's OK. Requests expire after 14 days. */
-  const WAIT=14*864e5,POLICY='2026-11-24',mask=e=>String(e||'').replace(/^(.)[^@]*(@.*)$/,'$1\u2022\u2022\u2022$2');
+  const WAIT=14*864e5,POLICY='2026-11-28',mask=e=>String(e||'').replace(/^(.)[^@]*(@.*)$/,'$1\u2022\u2022\u2022$2');
   let consent=null,pHint='';
   const consentOf=async()=>{pHint='';if(!profile||!profile.under13||profile.role!=='student')return null;if(profile.managedBy)return 'school';
     const [c,p]=await Promise.all([doc('consents',me.uid).get().catch(()=>null),doc('private',me.uid).get().catch(()=>null)]);
@@ -47,8 +47,12 @@ const FBM=(()=>{
   const waiting=()=>consent==='pending'||consent==='ask';
   const askParent=(email,uid)=>auth.sendSignInLinkToEmail(email,{url:location.origin+location.pathname+'?parent='+uid,handleCodeInApp:true});
   /* A record of parent-permission events (the independent review asked for one): what happened, when, and under which policy
-     version, with a one-way code for the account instead of a name or email. Only the owner can read it; kept 3 years. */
-  const ckey=async uid=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bose-consent:'+uid));return [...new Uint8Array(b)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')};
+     version, with a random code instead of a name, email or account id. The code is kept in the account's private record
+     (private/{uid}.ck), so while the account exists its events can be matched; when the account is deleted, that record goes
+     and nothing links the code to anyone. Only the owner can read the events; they are kept 3 years. */
+  const rcode=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const ckey=async uid=>{const pr=doc('private',uid);let ck='';try{const d=await pr.get();ck=d.exists?d.data().ck||'':''}catch(e){}
+    if(!ck){ck=rcode();try{await pr.set({ck},{merge:true})}catch(e){}}return ck}; /* a parent can't add the code, so an old account then gets an unlinked one */
   const clog=(uid,event)=>ckey(uid).then(k=>db.collection('consentLog').add({k,event,at:now(),policy:POLICY})).catch(e=>console.warn('consent log',e));
   const LK=()=>'lumen_wait_'+me.uid,lget=()=>{try{return JSON.parse(localStorage.getItem(LK())||'null')}catch(e){return null}};
   const userOut=()=>({id:me.uid,username:profile.username,display:profile.display,role:isOwner()?'owner':profile.role,verified:!!profile.verified,under13:!!profile.under13});
@@ -67,7 +71,7 @@ const FBM=(()=>{
   const R=[];const route=(m,p,fn)=>R.push([m,new RegExp('^'+p.replace(/:(\w+)/g,'(?<$1>[^/]+)')+'$'),fn]);
 
   route('GET','/api/me',async()=>{if(!me)throw new E(401,'Please sign in.');
-    if(!profile&&/@accounts\.bose\.academy$/.test(me.email||'')){await auth.signOut();me=null;try{sessionStorage.setItem('lumen_note','This account was deleted.')}catch(e){}throw new E(401,'This account was deleted.')}
+    if(!profile&&/@accounts\.bose\.academy$/.test(me.email||'')){await me.delete().catch(()=>{});await auth.signOut().catch(()=>{});me=null;try{sessionStorage.setItem('lumen_note','This account was deleted.')}catch(e){}throw new E(401,'This account was deleted.')}
     if(!profile)throw new E(428,'Finish setting up your account.');if(profile.locked){await auth.signOut();throw new E(401,'This account is locked.')}
     let member=+profile.memberUntil||0;if(profile.role==='student'){try{(await db.collection('classes').where('members','array-contains',me.uid).get()).forEach(d=>{member=Math.max(member,+d.data().memberUntil||0)})}catch(e){}}
     consent=await consentOf();
@@ -85,7 +89,7 @@ const FBM=(()=>{
     await doc('users',uid).set({username,display,role,verified:false,locked:false,under13,created:now()});
     await doc('state',uid).set({json:'{}',updated:now(),readers:[]});
     if(email||parentEmail||schoolEmail)await doc('private',uid).set({...(parentEmail?{parentEmail}:{}),...(email?{email}:{}),...(schoolEmail?{schoolEmail}:{})});
-    let sent=false;if(parentEmail)try{await askParent(parentEmail,uid);await doc('private',uid).update({requested:now()});sent=true;clog(uid,'asked')}catch(e){console.warn(e)}
+    let sent=false;if(parentEmail)try{await askParent(parentEmail,uid);await doc('private',uid).update({requested:now()});sent=true;await clog(uid,'asked')}catch(e){console.warn(e)}
     return{ok:true,sent}});
   route('POST','/api/login',async b=>{const u=String(b.username||'').trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(u))throw new E(401,'Wrong username or password.');
     await auth.signInWithEmailAndPassword(emailOf(u),String(b.password||''));
@@ -101,7 +105,7 @@ const FBM=(()=>{
     const username=((me.email||'user').split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,14)||'user')+rand(3,'23456789');
     await doc('users',me.uid).set({username,display,role,verified:false,locked:false,under13,created:now(),google:true});
     await doc('state',me.uid).set({json:'{}',updated:now(),readers:[]},{merge:true});if(me.email||parentEmail)await doc('private',me.uid).set({...(me.email?{email:me.email}:{}),...(parentEmail?{parentEmail}:{})});
-    let sent=false;if(parentEmail)try{await askParent(parentEmail,me.uid);await doc('private',me.uid).update({requested:now()});sent=true;clog(me.uid,'asked')}catch(e){console.warn(e)}
+    let sent=false;if(parentEmail)try{await askParent(parentEmail,me.uid);await doc('private',me.uid).update({requested:now()});sent=true;await clog(me.uid,'asked')}catch(e){console.warn(e)}
     return{ok:true,sent}});
   route('POST','/api/logout',async()=>{await auth.signOut();return{ok:true}});
   route('PATCH','/api/me',async b=>{need();const d=str(b.display,2,20,'Display names');await doc('users',me.uid).update({display:d});profile.display=d;return{display:d}});
@@ -314,7 +318,7 @@ const FBM=(()=>{
     try{await b.commit()}catch(e){try{await ref.set(data)}catch(e2){throw new E(429,'That wasn’t posted. Wait 20 seconds between posts, and keep it kind.')}}lastPost=Date.now();return ref}
   route('GET','/api/owner/backup',async()=>{need(isOwner());const rows=q=>q.docs.map(d=>({id:d.id,...d.data()})),all=async c=>{try{return rows(await db.collection(c).get())}catch(e){return{error:'Could not read '+c}}},one=async p=>{try{const d=await db.doc(p).get();return d.exists?d.data():null}catch(e){return null}};
     const out={site:await one('config/site'),stats:await one('stats/global')};
-    for(const c of ['users','private','consents','state','qvers','joinCodes','posts','replies','groups','certs','reports','consentLog'])out[c]=await all(c);
+    for(const c of ['users','private','consents','state','qvers','joinCodes','posts','replies','groups','certs','reports','consentLog','authCleanup'])out[c]=await all(c);
     const cls=await db.collection('classes').get();out.classes=[];
     for(const d of cls.docs){const c={id:d.id,...d.data()};for(const sub of ['assignments','board','maps','awards'])try{c[sub]=rows(await d.ref.collection(sub).get())}catch(e){c[sub]=[]}
       try{const ts=await d.ref.collection('tests').get();c.tests=[];for(const t of ts.docs){c.tests.push({id:t.id,...t.data(),key:rows(await t.ref.collection('key').get()),subs:rows(await t.ref.collection('subs').get())})}}catch(e){c.tests=[]}
@@ -337,7 +341,7 @@ const FBM=(()=>{
     const pr=doc('private',me.uid),pd=await pr.get(),r=pd.exists?pd.data():{};
     const email=b.parentEmail?str(b.parentEmail,5,100,'Email').toLowerCase():r.parentEmail;if(!email||!/^\S+@\S+\.\S+$/.test(email))throw new E(400,"Enter your parent or guardian's email.");
     if(r.requested&&now()-r.requested<60000)throw new E(429,'We just sent it. Please wait a minute before sending it again.');
-    await pr.set({parentEmail:email},{merge:true});await askParent(email,me.uid);await pr.update({requested:now()});clog(me.uid,'asked');
+    await pr.set({parentEmail:email},{merge:true});await askParent(email,me.uid);await pr.update({requested:now()});await clog(me.uid,'asked');
     consent='pending';pHint=mask(email);return{ok:true,status:consent,hint:pHint}});
 
   /* Everything stored about one learner: for "Download my data" and for parents */
@@ -375,7 +379,7 @@ const FBM=(()=>{
   route('POST','/api/parent/kids/:id/consent',async(b,p)=>{const em=await kidOf(p.id);
     await doc('consents',p.id).set({decision:'yes',parentUid:me.uid,parentEmail:em,at:now(),method:'email link',policy:POLICY});await clog(p.id,'granted');return{ok:true}});
   route('GET','/api/parent/kids/:id/export',async(b,p)=>{await kidOf(p.id);return exportOf(p.id)});
-  route('DELETE','/api/parent/kids/:id',async(b,p)=>{await kidOf(p.id);await wipe(p.id);await clog(p.id,'deleted by parent');return{ok:true}});
+  route('DELETE','/api/parent/kids/:id',async(b,p)=>{await kidOf(p.id);await clog(p.id,'deleted by parent');await doc('authCleanup',p.id).set({at:now()});await wipe(p.id);return{ok:true}});
 
   /* Owner: remove parent emails whose request was never answered within 14 days */
   route('POST','/api/owner/expire-consents',async()=>{need(isOwner());const q=await db.collection('users').where('under13','==',true).limit(1000).get();let n=0;
@@ -383,15 +387,19 @@ const FBM=(()=>{
       const pd=await doc('private',d.id).get(),r=pd.exists?pd.data():null;if(r&&r.parentEmail&&(!r.requested||now()-r.requested>=WAIT)){await pd.ref.update({parentEmail:FV.delete(),requested:FV.delete()});await clog(d.id,'expired');n++}}
     let old=0;try{for(const d of (await db.collection('consentLog').where('at','<',now()-3*365*864e5).limit(500).get()).docs){await d.ref.delete();old++}}catch(e){}
     return{removed:n,oldRecords:old}});
+  /* Deleted accounts whose sign-in is still in Firebase Authentication (only the console can remove someone else's sign-in) */
+  route('GET','/api/owner/auth-cleanup',async()=>{need(isOwner());const s=await db.collection('authCleanup').limit(200).get();return{uids:s.docs.map(d=>({uid:d.id,at:d.data().at}))}});
+  route('POST','/api/owner/auth-cleanup/:id/done',async(b,p)=>{need(isOwner());await doc('authCleanup',p.id).delete();return{ok:true}});
   /* Owner: delete accounts of learners under 13 that nobody has used for two years (the privacy policy's retention rule) */
   route('POST','/api/owner/delete-inactive',async()=>{need(isOwner());const q=await db.collection('users').where('under13','==',true).limit(1000).get(),cut=now()-730*864e5;let n=0;
-    for(const d of q.docs){const st=await doc('state',d.id).get(),last=Math.max(d.data().created||0,st.exists?st.data().updated||0:0);if(last<cut){await wipe(d.id);await clog(d.id,'deleted inactive');n++}}
+    for(const d of q.docs){const st=await doc('state',d.id).get(),last=Math.max(d.data().created||0,st.exists?st.data().updated||0:0);if(last<cut){await clog(d.id,'deleted inactive');await doc('authCleanup',d.id).set({at:now()});await wipe(d.id);n++}}
     return{deleted:n}});
   /* Reported mistakes in questions: what and why, never who (firestore.rules allows only those fields) */
   const REPORT_WHY=['wrong answer','confusing','typo','other'];
   route('POST','/api/reports',async b=>{need();const ref=str(b.ref,2,80),q=str(b.q,2,400),why=String(b.why||'');
     if(!/^[\w.:-]+$/.test(ref)||!REPORT_WHY.includes(why))throw new E(400,'Choose what is wrong.');
-    await db.collection('reports').add({ref,q,why,ts:now(),status:'open'});return{ok:true}});
+    const bt=db.batch();bt.set(doc('limits',me.uid),{post:firebase.firestore.FieldValue.serverTimestamp()});bt.set(db.collection('reports').doc(),{ref,q,why,ts:Math.floor(now()/36e5)*36e5,status:'open'});
+    try{await bt.commit()}catch(e){throw new E(429,'Could not send the report. Please try again in a few seconds.')}return{ok:true}});
   route('GET','/api/owner/reports',async()=>{need(isOwner());try{for(const d of (await db.collection('reports').where('closed','<',now()-365*864e5).limit(200).get()).docs)await d.ref.delete()}catch(e){}const s=await db.collection('reports').orderBy('ts','desc').limit(500).get();return{reports:s.docs.map(d=>({id:d.id,n:1,...d.data()}))}});
   route('POST','/api/owner/reports/:id',async(b,p)=>{need(isOwner());const st=String(b.status||'');if(!['open','fixed','dismissed'].includes(st))throw new E(400,'Unknown status.');
     await doc('reports',p.id).update({status:st,closed:st==='open'?null:now()});return{ok:true}});

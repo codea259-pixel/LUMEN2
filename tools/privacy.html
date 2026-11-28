@@ -48,7 +48,17 @@ if(BOOT.fb){const _ovP=VIEWS.owner;VIEWS.owner=function(){return _ovP()+`<div cl
   <p class="sol">Learners under 13 who sign up themselves wait for a parent to say yes by email. If nobody answers within 14 days, the parent's email must be deleted. Their own sign-in removes it too; this button removes all of them at once.</p>
   <button class="alt" onclick="busy(async()=>{const r=await api('POST','/api/owner/expire-consents',{});msg('Removed '+r.removed+' unanswered parent email'+(r.removed===1?'':'s')+'.')})">Remove unanswered requests</button>
   <p class="sol" style="margin-top:12px">The privacy policy promises that accounts of learners under 13 that nobody uses for two years are deleted. Do this at least once a year.</p>
-  <button class="alt" onclick="if(confirm('Delete every account of a learner under 13 that has not been used for two years?'))busy(async()=>{const r=await api('POST','/api/owner/delete-inactive',{});msg('Deleted '+r.deleted+' unused account'+(r.deleted===1?'':'s')+'.')})">Delete unused under-13 accounts</button></div>`}}
+  <button class="alt" onclick="if(confirm('Delete every account of a learner under 13 that has not been used for two years?'))busy(async()=>{const r=await api('POST','/api/owner/delete-inactive',{});msg('Deleted '+r.deleted+' unused account'+(r.deleted===1?'':'s')+'.');OAC=null;r2()})">Delete unused under-13 accounts</button>
+  ${authCleanupHtml()}</div>`};
+  /* Once a day, opening the Owner console also removes unanswered requests and consent records older than 3 years, so the
+     privacy policy's 14-day and 3-year promises don't depend on remembering the button */
+  const _stO=showTab;showTab=function(t){_stO(t);if(t!=='owner'||BOOT.role!=='owner')return;const d=new Date().toISOString().slice(0,10);let last='';try{last=localStorage.getItem('lumen_expire')||''}catch(e){}
+    if(last===d)return;api('POST','/api/owner/expire-consents',{}).then(()=>{try{localStorage.setItem('lumen_expire',d)}catch(e){}}).catch(()=>{})}}
+/* Deleted accounts whose sign-in still has to be removed by hand in the Firebase console */
+let OAC=null;
+function authCleanupHtml(){if(OAC===null){OAC=[];api('GET','/api/owner/auth-cleanup').then(r=>{OAC=r.uids||[];if(OAC.length)r2()}).catch(()=>{})}
+  if(!OAC.length)return '';return `<h4 style="margin-top:16px">Sign-ins left to remove (${OAC.length})</h4><p class="sol">A parent or the 2-year rule deleted these accounts. Their data is gone, but the browser can't delete someone else's sign-in. In the Firebase console, open Authentication, search for each user ID, delete the user, then press Done. Do this weekly: the privacy policy promises it within 7 days.</p>
+  <ul>${OAC.map(x=>`<li><code>${esc(x.uid)}</code> · deleted ${new Date(x.at).toLocaleDateString()} <button class="alt" onclick="busy(async()=>{await api('POST','/api/owner/auth-cleanup/${esc(x.uid)}/done',{});OAC=null;r2()})">Done</button></li>`).join('')}</ul>`}
 
 /* Footer on every view: privacy policy, terms and who we are */
 (()=>{const f=document.createElement('footer');f.className='sitefoot';

@@ -8,15 +8,25 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 step() { echo; echo "== $1"; }
+SRV=""
+stop() { # stop the server this script started, and wait until the port is really free
+  if [ -n "$SRV" ]; then kill "$SRV" 2>/dev/null || true; wait "$SRV" 2>/dev/null || true; SRV=""; fi
+  for _ in $(seq 60); do curl -s -o /dev/null localhost:3922/ || return 0; sleep 0.5; done
+  echo "port 3922 is still in use by another program"; return 1
+}
 serve() { # a fresh test server with an empty database for each suite
-  pkill -f "server/server.js" 2>/dev/null || true; sleep 1
+  stop
   local d; d=$(mktemp -d)
   PORT=3922 OWNER_USERNAME=owner OWNER_PASSWORD=ownerpass1234 DATA_DIR="$d" \
     node --disable-warning=ExperimentalWarning server/server.js >"$d/server.log" 2>&1 &
-  for _ in $(seq 60); do curl -s localhost:3922/ >/dev/null && return 0; sleep 1; done
+  SRV=$!
+  for _ in $(seq 60); do
+    kill -0 "$SRV" 2>/dev/null || { echo "the test server stopped:"; cat "$d/server.log"; return 1; }
+    curl -s -o /dev/null localhost:3922/ && return 0; sleep 0.5
+  done
   echo "the test server did not start"; cat "$d/server.log"; return 1
 }
-trap 'pkill -f "server/server.js" 2>/dev/null || true' EXIT
+trap 'stop >/dev/null 2>&1 || true' EXIT
 
 step "build (checks every lesson, question and test)"; python3 tools/build.py
 step "every Learn skill has at least 5 lessons";         python3 tools/coverage.py

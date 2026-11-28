@@ -100,7 +100,8 @@ service cloud.firestore {
             && resource.data.get('parentEmail', '') == request.auth.token.get('email', '').lower()));
       allow create: if signedIn() && (request.auth.uid == uid || isOwner());
       allow update: if signedIn() && (isOwner() || (request.auth.uid == uid
-        && (request.resource.data.get('parentEmail', '') == resource.data.get('parentEmail', '') || !parentSaidYes(uid))));
+        && (request.resource.data.get('parentEmail', '') == resource.data.get('parentEmail', '') || !parentSaidYes(uid))
+        && request.resource.data.get('ck', '') == resource.data.get('ck', request.resource.data.get('ck', ''))));
       allow delete: if signedIn() && (request.auth.uid == uid || isOwner() || isParentOf(uid));
     }
 
@@ -289,14 +290,27 @@ service cloud.firestore {
         && request.resource.data.get('secs', 0) >= resource.data.get('secs', 0)
         && request.resource.data.get('learners', 0) >= resource.data.get('learners', 0);
     }
-    // Parent-permission events, kept as a record: a one-way account code, the event, its time and the policy version.
-    // No names or emails. Nobody can change a record; only the owner reads them or deletes ones older than 3 years.
+    // Parent-permission events, kept as a record: a random code (kept in the account's private record, so it links to
+    // nobody once the account is deleted), the event, its time and the policy version. No names, emails or account ids.
+    // Nobody can change a record. "asked" must carry the learner's own code; the time must be now. Only the owner reads
+    // them, and deletes them only after 3 years.
+    function nowish(f) { return request.resource.data[f] is int && request.resource.data[f] > request.time.toMillis() - 300000
+      && request.resource.data[f] < request.time.toMillis() + 300000; }
     match /consentLog/{id} {
       allow create: if signedIn() && request.resource.data.keys().hasOnly(['k', 'event', 'at', 'policy'])
-        && request.resource.data.k is string && request.resource.data.k.matches('[0-9a-f]{16}')
-        && request.resource.data.at is int && request.resource.data.policy is string && request.resource.data.policy.size() <= 20
-        && (request.resource.data.event in ['asked', 'granted', 'deleted by parent']
+        && request.resource.data.k is string && request.resource.data.k.matches('[0-9a-f]{16}') && nowish('at')
+        && request.resource.data.policy is string && request.resource.data.policy.size() <= 20
+        && ((request.resource.data.event == 'asked'
+              && request.resource.data.k == get(/databases/$(db)/documents/private/$(request.auth.uid)).data.get('ck', ''))
+            || (request.resource.data.event in ['granted', 'deleted by parent'] && request.auth.token.email_verified == true)
             || (isOwner() && request.resource.data.event in ['expired', 'deleted inactive']));
+      allow read: if isOwner();
+      allow delete: if isOwner() && resource.data.at < request.time.toMillis() - 94608000000;
+    }
+
+    // Accounts deleted by a parent or the 2-year rule, whose sign-in the owner still has to remove in the Firebase console
+    match /authCleanup/{uid} {
+      allow create, update: if (isParentOf(uid) || isOwner()) && request.resource.data.keys().hasOnly(['at']) && nowish('at');
       allow read, delete: if isOwner();
     }
 
@@ -304,7 +318,7 @@ service cloud.firestore {
     // only the owner can read them, mark them fixed or delete them.
     match /reports/{rid} {
       allow create: if active() && request.resource.data.keys().hasOnly(['ref', 'q', 'why', 'ts', 'status'])
-        && okText('ref', 2, 80) && request.resource.data.ref.matches('[A-Za-z0-9_.:-]+') && okText('q', 2, 400)
+        && okText('ref', 2, 80) && request.resource.data.ref.matches('[A-Za-z0-9_.:-]+') && okText('q', 2, 400) && polite('q') && stamped()
         && request.resource.data.why in ['wrong answer', 'confusing', 'typo', 'other']
         && request.resource.data.status == 'open' && request.resource.data.ts is int;
       allow read, update, delete: if isOwner();
