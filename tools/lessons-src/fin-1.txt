@@ -24,7 +24,7 @@ hint: It is the coin worth the least of all.
 num1: How many cents is a nickel worth? | 5
 hint: Count the pennies it takes to trade for one.
 num1: How many cents is a dime worth? | 10
-hint: Hold up both hands. Count all your fingers.
+hint: A dime trades for 2 nickels. Each nickel is 5 cents.
 mc1: Which coin is worth 25 cents? | quarter | dime | nickel | penny
 hint: It is the biggest of the four coins.
 mc1: A dime is smaller than a nickel. Which one is worth more? | dime | nickel | the same | cannot tell
@@ -54,7 +54,7 @@ hint: Say one number for each nickel: 5, then keep counting by fives.
 num1: You have 4 nickels. How many cents is that? | 20
 hint: Count by fives four times.
 num1: How many pennies make 1 nickel? | 5
-hint: Hold up one hand. Count your fingers.
+hint: How many cents is a nickel worth? Each penny is 1 cent.
 mc1: Which coins are worth 10 cents? | 2 nickels | 2 pennies | 10 nickels | 1 nickel
 hint: Each nickel is 5 cents. Count by fives.
 mc1: Sam counts his nickels: 5, 10, 15. What number does he say next? | 20 | 16 | 25 | 11
