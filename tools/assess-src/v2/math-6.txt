@@ -764,7 +764,7 @@ mc2: Which measurement tells how much paint is needed to cover the outside of a 
 hint: Paint covers the faces, which are flat areas.
 num2: A cereal box holds 240 cubic inches. Its base is 8 inches by 2 inches. How tall is it in inches? | 15
 hint: Volume equals the area of the base times the height.
-num3: A storage cube has edges of 4 feet. One quart of paint covers 40 square feet. How many quarts are needed to paint all 6 faces? | 2.4
+num3: A storage cube has edges of 4 feet. One quart of paint covers 40 square feet. How many quarts of paint does it take to cover all 6 faces exactly (do not round)? | 2.4
 hint: Find the surface area first.
 sa2: Explain why surface area is measured in square units but volume is measured in cubic units. | Surface area counts the flat squares that cover the faces, so it uses two dimensions. Volume counts the cubes that fill the space inside, so it uses three dimensions.
 quiz:
@@ -797,7 +797,7 @@ num3: A fish tank is 1 1/2 feet long, 1 foot wide and 1 foot tall. It is filled 
 mc2: A rectangular prism has a volume of 15 cubic inches, a length of 2 1/2 inches and a width of 2 inches. What is its height? | 3 inches | 10 1/2 inches | 37 1/2 inches | 5 inches
 num2: What is the volume of a cube with 1.5-meter edges, in cubic meters? | 3.375
 mc3: Box A is 1/2 by 1/2 by 8 units. Box B is 2 by 2 by 1/2 units. Which statement is true? | They have the same volume, 2 cubic units | Box A has the greater volume | Box B has the greater volume | Box A has a volume of 8 cubic units
-num3: A shipping crate is 3 feet by 2 1/2 feet by 2 feet. How many cubes with 1/2-foot edges fill it? | 240
+num3: A shipping crate is 3 feet by 2 1/2 feet by 2 feet. How many cubes with 1/2-foot edges fill it? | 120
 sa2: Nico says a cube with 1/2-inch edges has a volume of 3/2 cubic inches because 1/2 + 1/2 + 1/2 = 3/2. Explain his mistake. | Volume multiplies the edge lengths; it does not add them. The volume is 1/2 x 1/2 x 1/2 = 1/8 cubic inch.
 
 test:
