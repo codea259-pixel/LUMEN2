@@ -311,18 +311,18 @@ lesson: Greatest common factor and least common multiple in word problems | 6.NS
 practice:
 num1: What is the greatest common factor of 18 and 24? | 6
 hint: List the factors of each number.
-num1: What is the least common multiple of 6 and 8? | 24
-hint: List multiples of 8 until one is also a multiple of 6.
+num1: What is the least common multiple of 4 and 10? | 20
+hint: List multiples of 10 until one is also a multiple of 4.
 num2: Ms. Kaur has 36 pencils and 48 erasers. She wants identical kits with nothing left over. What is the greatest number of kits she can make? | 12
 hint: Find the greatest number that divides both 36 and 48.
-mc2: Hot dogs come in packs of 10 and buns in packs of 8. What is the fewest hot dogs to buy so there is exactly one bun for each hot dog with none left over? | 40, the least common multiple of 10 and 8 | 80, the product of 10 and 8 | 2, the greatest common factor of 10 and 8 | 18, the sum of 10 and 8
+mc2: Juice boxes come in packs of 15 and straws in packs of 6. What is the fewest juice boxes to buy so there is exactly one straw for each juice box with none left over? | 30, the least common multiple of 15 and 6 | 90, the product of 15 and 6 | 3, the greatest common factor of 15 and 6 | 21, the sum of 15 and 6
 hint: Do you need a common factor or a common multiple?
 num3: One light blinks every 4 seconds and another blinks every 6 seconds. They blink together right now. In how many seconds will they next blink together? | 12
 hint: Find the least common multiple.
 sa2: Explain how to use the greatest common factor to write 24 + 36 as a product with the distributive property. | The GCF of 24 and 36 is 12, so 24 + 36 = 12(2 + 3) = 12 x 5 = 60.
 quiz:
 num1: What is the greatest common factor of 27 and 45? | 9
-num1: What is the least common multiple of 9 and 12? | 36
+num1: What is the least common multiple of 8 and 20? | 40
 num2: A florist has 30 roses and 42 tulips. She uses all the flowers to make identical bouquets. What is the greatest number of bouquets she can make? | 6
 num3: A florist uses all 30 of her roses and all 42 of her tulips to make the greatest possible number of identical bouquets. How many tulips are in each bouquet? | 7
 mc2: Which problem is solved with a least common multiple? | Buses leave every 15 minutes and trains every 20 minutes; when will both leave together again? | Split 24 apples and 36 oranges into identical bags | Find the largest square tile that exactly covers a 12 by 18 floor | Share 20 cookies equally among 4 friends
@@ -758,8 +758,8 @@ lesson: Surface area and volume word problems: packaging and painting | 6.G.A.2,
 practice:
 num2: A gift box is 8 inches long, 5 inches wide and 3 inches tall. How many square inches of wrapping paper cover it exactly, with no overlap? | 158
 hint: Find the area of each pair of matching faces and add.
-num2: A cube-shaped toy box has edges of 1 1/2 feet. What is its volume in cubic feet? | 3 3/8
-hint: Multiply 3/2 x 3/2 x 3/2.
+num2: A cube-shaped toy box has edges of 2 1/2 feet. What is its volume in cubic feet? | 15 5/8
+hint: Write 2 1/2 as a fraction, then multiply it by itself three times.
 mc2: Which measurement tells how much paint is needed to cover the outside of a closed box? | surface area | volume | perimeter | height
 hint: Paint covers the faces, which are flat areas.
 num2: A cereal box holds 240 cubic inches. Its base is 8 inches by 2 inches. How tall is it in inches? | 15
@@ -769,7 +769,7 @@ hint: Find the surface area first.
 sa2: Explain why surface area is measured in square units but volume is measured in cubic units. | Surface area counts the flat squares that cover the faces, so it uses two dimensions. Volume counts the cubes that fill the space inside, so it uses three dimensions.
 quiz:
 num2: A shipping box is 10 cm long, 6 cm wide and 4 cm tall. What is its surface area in square centimeters? | 248
-num2: A rectangular prism is 2 1/2 inches by 2 inches by 4 inches. What is its volume in cubic inches? | 20
+num2: A rectangular prism is 3 1/2 inches by 2 inches by 3 inches. What is its volume in cubic inches? | 21
 num3: A tank is 3 feet long, 2 feet wide and 2 1/2 feet tall. It is filled with water to a height of 2 feet. How many cubic feet of water are in the tank? | 12
 mc2: A box with no lid is 5 in long, 4 in wide and 2 in tall. Which expression gives the area of cardboard used, in square inches? | 20 + 2(10) + 2(8) | 2(20) + 2(10) + 2(8) | 5 x 4 x 2 | 20 + 10 + 8
 num3: Cubes with 1/2-inch edges are packed into a box 3 inches by 2 inches by 1 inch. How many cubes fill the box? | 48
@@ -779,7 +779,7 @@ sa2: Leah finds the surface area of a 2 by 3 by 5 box as 2 x 3 x 5 = 30 square u
 
 lesson: Volume with fractional edge lengths and unit cubes | 6.G.A.2
 practice:
-num2: How many cubes with 1/2-inch edges fill a box 2 inches long, 1 inch wide and 1 inch tall? | 16
+num2: How many cubes with 1/2-inch edges fill a box 3 inches long, 1 inch wide and 1 inch tall? | 24
 hint: How many 1/2-inch cubes fit along each edge?
 num2: A box is 1/2 foot by 3/4 foot by 2 feet. What is its volume in cubic feet? | 3/4
 hint: Multiply all three edge lengths.

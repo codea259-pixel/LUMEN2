@@ -1,0 +1,11 @@
+{
+  "name": "bose-academy-functions",
+  "private": true,
+  "description": "Optional Firebase Cloud Function: removes a deleted learner's sign-in. Needs the Firebase Blaze (pay-as-you-go) plan.",
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "dependencies": {
+    "firebase-admin": "13.6.0",
+    "firebase-functions": "6.4.0"
+  }
+}

@@ -53,3 +53,10 @@ jobs:
           sed s/PASTE_OWNER_GMAIL/owner@gmail.com/ "$GITHUB_WORKSPACE/firestore.rules" > test.rules
           echo '{"firestore":{"rules":"test.rules"},"emulators":{"auth":{"port":9099},"firestore":{"port":8080},"ui":{"enabled":false}}}' > firebase.json
           FIREBASE_SDK_DIR="$GITHUB_WORKSPACE/node_modules/firebase" "$GITHUB_WORKSPACE/node_modules/.bin/firebase" emulators:exec --project demo-bose "node $GITHUB_WORKSPACE/tools/e2e-firebase.cjs"
+      - name: Test the optional Cloud Function (removes a deleted learner's sign-in)
+        run: |
+          (cd functions && npm ci --no-audit --no-fund)
+          mkdir -p /tmp/fn && cd /tmp/fn && ln -sfn "$GITHUB_WORKSPACE/functions" functions
+          echo 'rules_version = "2"; service cloud.firestore { match /databases/{db}/documents { match /{d=**} { allow read, write: if false; } } }' > test.rules
+          echo '{"functions":{"source":"functions"},"firestore":{"rules":"test.rules"},"emulators":{"auth":{"port":9099},"firestore":{"port":8080},"functions":{"port":5001},"ui":{"enabled":false}}}' > firebase.json
+          "$GITHUB_WORKSPACE/node_modules/.bin/firebase" emulators:exec --only auth,firestore,functions --project demo-bose "node $GITHUB_WORKSPACE/tools/test-functions.cjs"

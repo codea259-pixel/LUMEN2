@@ -57,7 +57,7 @@ if(BOOT.fb){const _ovP=VIEWS.owner;VIEWS.owner=function(){return _ovP()+`<div cl
 /* Deleted accounts whose sign-in still has to be removed by hand in the Firebase console */
 let OAC=null;
 function authCleanupHtml(){if(OAC===null){OAC=[];api('GET','/api/owner/auth-cleanup').then(r=>{OAC=r.uids||[];if(OAC.length)r2()}).catch(()=>{})}
-  if(!OAC.length)return '';return `<h4 style="margin-top:16px">Sign-ins left to remove (${OAC.length})</h4><p class="sol">A parent or the 2-year rule deleted these accounts. Their data is gone, but the browser can't delete someone else's sign-in. In the Firebase console, open Authentication, search for each user ID, delete the user, then press Done. Do this weekly: the privacy policy promises it within 7 days.</p>
+  if(!OAC.length)return '';return `<h4 style="margin-top:16px">Sign-ins left to remove (${OAC.length})</h4><p class="sol">A parent or the 2-year rule deleted these accounts. Their data is gone, but the browser can't delete someone else's sign-in. In the Firebase console, open Authentication, search for each user ID, delete the user, then press Done. Do this weekly: the privacy policy promises it within 7 days. Once the optional Cloud Function in <code>functions/</code> is deployed, this happens automatically and the list stays empty.</p>
   <ul>${OAC.map(x=>`<li><code>${esc(x.uid)}</code> · deleted ${new Date(x.at).toLocaleDateString()} <button class="alt" onclick="busy(async()=>{await api('POST','/api/owner/auth-cleanup/${esc(x.uid)}/done',{});OAC=null;r2()})">Done</button></li>`).join('')}</ul>`}
 
 /* Footer on every view: privacy policy, terms and who we are */
