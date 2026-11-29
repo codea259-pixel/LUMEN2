@@ -182,7 +182,7 @@ lesson: Average and instantaneous rate of change | CALC.DER
 practice:
 num2: f(x) = x^2 + 3. What is the average rate of change of f from x = 1 to x = 4? | 5
 hint: Find (f(4) - f(1)) / (4 - 1).
-num2: A car is 30 miles from home at 1:00 pm and 150 miles from home at 3:00 pm. What is its average speed in miles per hour? | 60
+num2: A car is 30 miles from home at 1:00 pm and 150 miles from home at 3:00 pm. What is the average rate of change of its distance from home, in miles per hour? | 60
 hint: Divide the change in distance by the change in time.
 mc2: The instantaneous rate of change of f at x = a is | the slope of the tangent line at x = a | the slope of the secant line from 0 to a | the value f(a) | the average of f(0) and f(a)
 hint: Think of a secant line whose second point slides toward the first.
