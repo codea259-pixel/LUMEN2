@@ -1169,7 +1169,7 @@ const FBM=(()=>{
     try{if(profile.google){const pr=new firebase.auth.GoogleAuthProvider();if(window.FIREBASE_TEST_GOOGLE)await me.reauthenticateWithCredential(firebase.auth.GoogleAuthProvider.credential(JSON.stringify(window.FIREBASE_TEST_GOOGLE)));else await me.reauthenticateWithPopup(pr)}
       else await me.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(emailOf(profile.username),String(b.password||'')))}
     catch(e){throw /popup-closed|cancelled/.test(e.code||'')?new E(400,'Deleting was cancelled.'):new E(401,'That password is not right.')}
-    await wipe(me.uid);try{localStorage.removeItem(LK())}catch(e){}await me.delete();me=null;profile=null;return{ok:true}});
+    await wipe(me.uid);try{localStorage.removeItem(LK())}catch(e){}await me.delete().catch(e=>{if(!/user-not-found|user-token-expired/.test(e.code||''))throw e});me=null;profile=null;return{ok:true}});
 
   /* Parents: signed in with the link we emailed them (a verified email), they see the learners who listed that email */
   const parentMail=()=>{if(!me||!me.email||!me.emailVerified)throw new E(401,'Open the link in the email we sent you, or ask for a new one.');return me.email.toLowerCase()};
@@ -12203,7 +12203,7 @@ if(BOOT.fb){const _ovP=VIEWS.owner;VIEWS.owner=function(){return _ovP()+`<div cl
 /* Deleted accounts whose sign-in still has to be removed by hand in the Firebase console */
 let OAC=null;
 function authCleanupHtml(){if(OAC===null){OAC=[];api('GET','/api/owner/auth-cleanup').then(r=>{OAC=r.uids||[];if(OAC.length)r2()}).catch(()=>{})}
-  if(!OAC.length)return '';return `<h4 style="margin-top:16px">Sign-ins left to remove (${OAC.length})</h4><p class="sol">A parent or the 2-year rule deleted these accounts. Their data is gone, but the browser can't delete someone else's sign-in. In the Firebase console, open Authentication, search for each user ID, delete the user, then press Done. Do this weekly: the privacy policy promises it within 7 days.</p>
+  if(!OAC.length)return '';return `<h4 style="margin-top:16px">Sign-ins left to remove (${OAC.length})</h4><p class="sol">A parent or the 2-year rule deleted these accounts. Their data is gone, but the browser can't delete someone else's sign-in. In the Firebase console, open Authentication, search for each user ID, delete the user, then press Done. Do this weekly: the privacy policy promises it within 7 days. Once the optional Cloud Function in <code>functions/</code> is deployed, this happens automatically and the list stays empty.</p>
   <ul>${OAC.map(x=>`<li><code>${esc(x.uid)}</code> · deleted ${new Date(x.at).toLocaleDateString()} <button class="alt" onclick="busy(async()=>{await api('POST','/api/owner/auth-cleanup/${esc(x.uid)}/done',{});OAC=null;r2()})">Done</button></li>`).join('')}</ul>`}
 
 /* Footer on every view: privacy policy, terms and who we are */
