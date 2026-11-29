@@ -526,7 +526,7 @@ sa2: Explain why the maximum of a function on a closed interval can happen at an
 test:
 mc2: A farmer has 100 m of fence for a rectangle. What dimensions give the most area? | 25 m by 25 m | 10 m by 40 m | 20 m by 30 m | 50 m by 50 m
 mc2: A balloon's radius grows at 2 cm/s. How fast does the volume grow when r = 5? (V = 4/3 pi r^3) | 200 pi cubic cm/s | 100 pi cubic cm/s | 50 pi cubic cm/s | 500/3 pi cubic cm/s
-mc2: Velocity is v(t) = 3t^2 - 12. When is the object speeding up? | When v and acceleration have the same sign | When v > 0 only | When t < 2 only | Never
+mc2: Velocity is v(t) = 3t^2 - 12. When is the object speeding up? | When v and acceleration have the same sign | When v < 0 only | When t < 2 only | Never
 mc3: A box with a square base and open top has volume 32. Which base side minimizes the material used? | 4 | 2 | 8 | 3
 num2: f(x) = x^3 - 27x. At what positive x does f have a relative minimum? | 3
 num2: f(x) = 2x^3 - 12x^2 + 5. At what x is its inflection point? | 2
