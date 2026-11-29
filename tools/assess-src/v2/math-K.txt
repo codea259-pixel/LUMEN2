@@ -54,7 +54,7 @@ quiz:
 num1: Count the cups: cup cup cup cup cup cup cup cup. How many cups? | 8
 mc1: Which numeral shows six? | 6 | 9 | 3 | 8
 mc2: There are 5 red apples and 2 green apples. How many apples? | 7 | 5 | 2 | 8
-num2: Grandpa plants 9 seeds in a row. How many seeds does he plant? | 9
+num2: Grandpa plants seeds in a row: seed seed seed seed seed seed seed seed seed. How many seeds does he plant? | 9
 mc2: Ten children sit in a circle. Lin counts them and starts with herself. How many children does she count? | 10 | 9 | 11 | 1
 mc1: Count the moons: moon moon moon moon moon moon moon moon moon moon. Which numeral matches? | 10 | 9 | 1 | 8
 mc1: Which number word goes with the numeral 7? | seven | six | eight | one
@@ -306,7 +306,7 @@ mc1: A crayon and a marker start at the same line. The marker ends farther away.
 hint: Line up the ends. Which one goes past?
 mc1: A boy and his baby sister stand back to back. Who is taller? | the boy | the baby | same | neither
 hint: Who could reach a higher shelf?
-num1: A pencil is as long as 6 cubes. How many cubes long is the pencil? | 6
+num1: Cubes are laid end to end along a pencil: cube cube cube cube cube cube. How many cubes long is the pencil? | 6
 hint: Count the cubes laid end to end.
 mc2: A spoon is 5 cubes long. A fork is 4 cubes long. Which is longer? | spoon | fork | same | neither
 hint: More cubes means longer.
@@ -316,7 +316,7 @@ sa2: Use cubes to measure a book. Tell how many cubes long it is. | Lays cubes e
 quiz:
 mc1: Which is longer, a train or a car? | train | car | same | neither
 mc1: Which is shorter, a door or a key? | key | door | same | neither
-num1: A shoe is 7 cubes long. How many cubes long is the shoe? | 7
+num1: Cubes are laid end to end along a shoe: cube cube cube cube cube cube cube. How many cubes long is the shoe? | 7
 mc2: A marker is 6 cubes long. A glue stick is 3 cubes long. Which is shorter? | glue stick | marker | same | neither
 mc2: A stick and a straw are each 5 cubes long. What is true? | same length | the stick is longer | the straw is longer | you cannot tell
 num2: Ana's cube train is 8 cubes long. Ben's is 6 cubes long. How many cubes long is the longer train? | 8
@@ -419,7 +419,7 @@ test:
 mc1: Which is longer, a jump rope or a pencil? | jump rope | pencil | same | neither
 mc1: Which is heavier, a horse or a cat? | horse | cat | same | neither
 mc1: Which holds more, a swimming pool or a bucket? | swimming pool | bucket | same | neither
-num1: A ribbon is 9 cubes long. How many cubes long is the ribbon? | 9
+num1: Cubes are laid end to end along a ribbon: cube cube cube cube cube cube cube cube cube. How many cubes long is the ribbon? | 9
 mc2: A crayon is 4 cubes long. A paintbrush is 8 cubes long. Which is longer? | paintbrush | crayon | same | neither
 mc2: On a balance, the block side goes up and the toy truck side goes down. Which is lighter? | block | toy truck | same | neither
 mc2: Nina pours a full jug into a bowl. The bowl spills over. Which holds less? | bowl | jug | same | neither
@@ -875,7 +875,7 @@ mc2: A long rectangle made of 2 squares is cut apart where the squares meet. Wha
 hint: Think about what was put together to make it.
 num2: A hexagon pattern block is the same as 6 small triangles. How many triangles do you get from 2 hexagons? | 12
 hint: Count 6 for one hexagon, then 6 more.
-mc2: A hexagon is split into 2 equal pieces with one straight cut through the middle. What shape is each piece? | trapezoid | triangle | square | circle
+mc2: A hexagon is split into 2 equal pieces with one straight cut from one corner to the opposite corner. What shape is each piece? | trapezoid | triangle | square | circle
 hint: Think of the red pattern block.
 num1: Mia cuts a paper square into 4 small squares. How many small squares does she have? | 4
 hint: Count each small piece.

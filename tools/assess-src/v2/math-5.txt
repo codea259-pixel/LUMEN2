@@ -69,7 +69,7 @@ hint: 7.952 is between 7.9 and 8.0. Which is it closer to?
 mc2: Round 0.385 to the nearest hundredth. | 0.39 | 0.38 | 0.4 | 0.385
 hint: 0.385 is exactly halfway between 0.38 and 0.39.
 mc2: Which number rounds to 4.6 when rounded to the nearest tenth? | 4.55 | 4.54 | 4.65 | 4.67
-hint: Numbers from 4.55 up to, but not including, 4.65 round to 4.6.
+hint: Find the halfway points between 4.5 and 4.6 and between 4.6 and 4.7.
 sa2: Explain how a number line helps you round 2.738 to the nearest hundredth. | 2.738 is between 2.73 and 2.74, and the halfway point is 2.735. 2.738 is past the halfway point, so it rounds to 2.74.
 quiz:
 num1: Round 5.62 to the nearest whole number. | 6
@@ -792,7 +792,7 @@ num2: A planter box holds 54 cubic feet of soil when full. It is 9 feet long and
 num3: Cubes with 1-inch edges are packed into a box 5 inches long, 4 inches wide and 3 inches tall until it is full. Then 18 cubes are taken out. How many cubes are still in the box? | 42
 mc2: A pool is 25 meters long, 10 meters wide and 2 meters deep. Which expression gives its volume in cubic meters? | 25 x 10 x 2 | 25 + 10 + 2 | 2 x (25 + 10) | 25 x 10
 num3: A bin is 4 feet long, 3 feet wide and 5 feet tall. A second bin has the same length and width but is 2 feet taller. How many more cubic feet does the second bin hold? | 24
-mc3: A box is 2 cm by 3 cm by 4 cm. If every edge length is doubled, how does the volume change? | It becomes 8 times as large | It becomes 2 times as large | It becomes 6 times as large | It stays the same
+mc3: A box is 2 cm by 3 cm by 4 cm. If its length and width are doubled and its height stays the same, how does the volume change? | It becomes 4 times as large | It becomes 2 times as large | It becomes 8 times as large | It stays the same
 num3: A truck's storage space is 10 feet long, 10 feet wide and 10 feet tall. How many cube-shaped boxes with 2-foot edges fit inside it exactly? | 125
 sa2: Marco says a box 3 feet by 4 feet by 5 feet has a volume of 12 cubic feet because 3 + 4 + 5 = 12. Explain his mistake and find the correct volume. | Volume multiplies the length, width and height; adding them does not count the cubes that fill the box. The volume is 3 x 4 x 5 = 60 cubic feet.
 

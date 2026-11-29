@@ -244,7 +244,7 @@ mc1: The lamp is beside the bed. Which word means the same as beside? | next to 
 mc1: The toys are in the box. Where are the toys? | inside the box | under the box | behind the box | on the box lid
 mc2: A rug is on the floor under the table. What is above the rug? | the table | the floor | nothing | the door
 mc2: Kai is behind Lin in line. Who is in front? | Lin | Kai | both | neither
-num1: Rosa uses 4 straws to make a square. How many straws does she use? | 4
+num1: Rosa makes a square with straws. She uses 1 straw for each side. How many straws does she use? | 4
 mc2: The moon is high in the sky. The house is on the ground. The moon is ___ the house. | above | below | inside | under
 mc2: Which pieces can make a square? | 4 sticks that are the same length | 3 sticks | 2 sticks | 5 long sticks
 sa2: Tell where your shoes are right now. Use a position word. | Uses a position word correctly, for example "My shoes are on my feet" or "under the table."
@@ -499,7 +499,7 @@ mc2: Ana fills a cup with water and pours it into a jar. The jar is not full. Wh
 hint: The jar still has room left.
 mc2: Max pours a full bottle into a bowl and the bowl spills over. Which holds more? | bottle | bowl | same | neither
 hint: The bowl could not hold all of the water.
-num1: It takes 4 scoops of sand to fill a pail. How many scoops fill the pail? | 4
+num1: Sam fills a pail with sand: scoop, scoop, scoop, scoop. How many scoops fill the pail? | 4
 hint: Count each scoop as it goes in.
 sa1: Fill a small cup with rice and pour it into a bigger cup. Tell which holds more and how you know. | Pours and sees the bigger cup is not full, so the bigger cup holds more.
 quiz:
@@ -507,7 +507,7 @@ mc1: Which holds more, a pool or a sink? | pool | sink | same | neither
 mc1: Which holds less, a teacup or a pot? | teacup | pot | same | neither
 mc2: Jae pours a full glass into a pitcher. The pitcher is only half full. Which holds more? | pitcher | glass | same | neither
 mc2: Two cups each take 3 scoops of beans to fill. What is true? | they hold the same | the first holds more | the second holds more | you cannot tell
-num1: A jar takes 5 scoops of rice to fill. A cup takes 2 scoops. How many scoops fill the jar? | 5
+num1: A jar takes 5 scoops of rice to fill. A cup takes 2 scoops. How many scoops fill the one that holds more? | 5
 mc2: A tall thin glass and a short wide bowl both hold 4 scoops. Which holds more? | same | tall glass | short bowl | neither
 mc1: Which holds more milk, a big jug or a small carton? | big jug | small carton | same | neither
 sa2: Tell how you could find out which of two bottles holds more water. | Fill one bottle and pour it into the other. If it spills over, the first holds more; if there is room left, the second holds more.
@@ -569,7 +569,7 @@ mc2: A big party balloon and a small rock. Which is heavier? | rock | balloon | 
 mc1: Which holds more water, a bucket or a cup? | bucket | cup | same | neither
 mc2: Ali pours a full cup into a bowl and the bowl overflows. Which holds more? | cup | bowl | same | neither
 mc2: Two jars each take 4 scoops to fill. What is true? | they hold the same | the first holds more | the second holds more | you cannot tell
-num1: It takes 3 cups of water to fill a vase. How many cups fill the vase? | 3
+num1: Mia fills a vase with water: cup, cup, cup. How many cups fill the vase? | 3
 mc1: Which group has more: 4 balls or 1 ball? | 4 balls | 1 ball | same | neither
 mc1: Which number is fewer than 3? | 2 | 4 | 5 | 3
 mc2: There are 5 children and 5 hats. Does each child get a hat? | yes | no | only 4 | only 3

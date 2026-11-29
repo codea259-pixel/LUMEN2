@@ -789,7 +789,7 @@ hint: Each whole has 3 thirds.
 mc2: Which fraction is the same as 3? | 12/4 | 3/4 | 4/12 | 4/3
 hint: Each whole is 4 fourths. How many fourths are in 3 wholes?
 num2: On a number line, each whole is split into 4 equal parts. Mia jumps 9 parts from 0. What is the numerator of the fraction she lands on? | 9
-hint: She lands on 9 fourths.
+hint: Each part is 1/4. Count the parts she jumps.
 mc2: Which fraction is between 1 and 2 on a number line? | 5/4 | 3/4 | 8/4 | 9/4
 hint: 1 is 4/4 and 2 is 8/4.
 sa2: Explain why 6/3 is at the same point as 2 on a number line. | Each whole is 3 thirds, so 2 wholes are 6 thirds. 6/3 lands at the same point as 2.
@@ -810,11 +810,11 @@ hint: Same-size wholes, same denominators. Compare the numerators.
 mc2: A recipe uses 2/3 cup of flour and 2/4 cup of sugar. Which amount is more? | 2/3 cup of flour | 2/4 cup of sugar | they are the same | you cannot tell
 hint: Same numerators. Thirds are bigger than fourths.
 num2: A ribbon is cut into 6 equal pieces. Tia uses 4 pieces. What is the numerator of the fraction of the ribbon she used? | 4
-hint: She used 4 of 6 equal pieces.
+hint: The numerator counts the pieces she used.
 mc2: Two friends each have the same-size granola bar. Raj eats 1/2 of his and Mel eats 2/4 of hers. Which is true? | they ate the same amount | Raj ate more | Mel ate more | you cannot tell
 hint: Are 1/2 and 2/4 equivalent?
 num2: A 1-meter board is cut into fourths. How many fourths make the whole board? | 4
-hint: A whole is cut into 4 equal parts.
+hint: Picture the board cut into fourths and count the pieces.
 sa2: Lin ran 3/4 of a mile and Jose ran 3/6 of a mile. Who ran farther? Explain using the size of the parts. | Lin ran farther. Fourths are bigger than sixths, so 3 fourths is more than 3 sixths.
 quiz:
 mc2: Ava drank 2/6 of a bottle of water. Zoe drank 5/6 of a same-size bottle. Who drank more? | Zoe | Ava | they drank the same | you cannot tell

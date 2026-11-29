@@ -182,7 +182,7 @@ sa2: Leo measured a leaf but started at the end of the ruler instead of 0. Expla
 lesson: Meters and estimating length | 2.MD.A.1, 2.MD.A.3
 practice:
 mc1: How many centimeters are in 1 meter? | 100 | 10 | 1,000 | 12
-hint: A meter stick has 100 centimeter marks.
+hint: Look at a meter stick. How many centimeter marks does it have?
 mc2: Which unit is best for measuring the length of a classroom? | meters | centimeters | grams | cups
 hint: Pick a bigger unit for a long distance.
 mc2: About how long is a new crayon? | 9 cm | 9 m | 90 m | 1 cm
@@ -445,7 +445,7 @@ mc2: I have 6 hundreds. My tens digit is 0. My ones digit is 3 more than my hund
 hint: Find the ones digit: 6 + 3.
 num2: I am 10 more than 485. What number am I? | 495
 hint: Only the tens digit changes.
-mc2: Which number has a 3 worth 300? | 381 | 138 | 813 | 333 tens
+mc2: Which number has a 3 worth 300? | 381 | 138 | 813 | 903
 hint: 300 means 3 hundreds.
 sa2: Write a riddle for 527 using hundreds, tens and ones. | Example: I have 5 hundreds, 2 tens and 7 ones. Or: My hundreds digit is 5 and my ones digit is 5 more than my tens digit 2.
 quiz:
@@ -455,7 +455,7 @@ mc2: I have 2 hundreds, 0 tens and 15 ones. What number am I? | 215 | 2,015 | 25
 num2: I am 100 less than 712. What number am I? | 612
 mc2: My digits are 3, 3 and 8. I am greater than 800. What number am I? | 833 | 383 | 338 | 803
 mc2: Which number has the same tens digit as 467? | 960 | 476 | 746 | 674
-mc3: Ann says 590 is greater than 609 because 9 is the biggest digit. Who is right? | 609 is greater, it has more hundreds | 590 is greater | they are equal | you cannot tell
+mc3: Ann says 590 is greater than 609 because 9 is the biggest digit. What is true? | 609 is greater, it has more hundreds | 590 is greater | they are equal | you cannot tell
 sa2: Using the digits 1, 5 and 7 once each, make the greatest and the least numbers. Explain how you decided. | Greatest 751, least 157. The hundreds digit matters most, so I put the greatest digit there for the greatest number and the smallest digit there for the least number.
 
 test:
@@ -956,7 +956,7 @@ sa2: Kim says 11 is even because it has two 1s. Explain her mistake. | Even or o
 lesson: Solving problems with arrays and equal groups | 2.OA.C.4, 2.G.A.2, 2.OA.C.3
 practice:
 num2: Ms. Ford sets 20 desks in 4 equal rows. How many desks are in each row? | 5
-hint: Try 5 + 5 + 5 + 5. Does it make 20?
+hint: What number added 4 times makes 20?
 mc2: An array has 3 rows of 5. Ana adds 1 more row of 5. How many are there now? | 20 | 15 | 16 | 18
 hint: Now there are 4 rows of 5.
 num2: Tiles are in 5 rows of 3. 4 tiles are cracked. How many tiles are not cracked? | 11
@@ -1225,7 +1225,7 @@ hint: Halves must be equal.
 mc2: Which is bigger, a half or a third of the same pizza? | a half | a third | they are the same | you cannot tell
 hint: More equal parts means smaller parts.
 num2: A pan of brownies is cut into thirds. How many pieces are there? | 3
-hint: Thirds means 3 equal parts.
+hint: Picture the pan cut into thirds and count the pieces.
 sa2: Draw two rectangles the same size. Split one into halves and one into fourths. Which parts are bigger? Explain. | Halves are bigger. The same whole is cut into fewer parts, so each part is larger.
 quiz:
 mc1: A square is cut into 4 equal parts. Each part is a | fourth | third | half | whole

@@ -758,7 +758,7 @@ hint: Think of 4 groups of 1 fifth.
 num2: 3 x 2/7 = ? | 6/7
 hint: 3 groups of 2 sevenths is how many sevenths?
 num2: 5 x 3/4 = ? | 15/4
-hint: 5 groups of 3 fourths is 15 fourths.
+hint: 5 groups of 3 fourths is how many fourths?
 mc2: Which is equal to 3/8 + 3/8 + 3/8 + 3/8? | 4 x 3/8 | 12/32 | 4 + 3/8 | 12 x 4/8
 hint: How many groups of 3/8 are added?
 num3: A recipe uses 2/3 cup of oats for one batch. How many cups of oats are needed for 6 batches? | 4
@@ -803,7 +803,7 @@ hint: 6 x 2/3 = 12/3.
 mc2: A runner runs 3/4 mile each day for 5 days. How far does she run? | 15/4 miles | 8/4 miles | 15/20 miles | 3/20 miles
 hint: Multiply the numerator by 5.
 num2: A recipe uses 3/8 cup of oil. Ben makes 4 batches. How many eighths of a cup does he use? | 12
-hint: 4 x 3 = 12 eighths.
+hint: Multiply the number of batches by the eighths in each batch.
 mc2: Which is equal to 7 x 1/5? | 7/5 | 1/35 | 7/35 | 8/5
 hint: 7 groups of 1 fifth.
 num2: A snail crawls 5/6 meter each hour. How many meters does it crawl in 6 hours? | 5
@@ -1010,7 +1010,7 @@ el: Post a customary conversion chart (feet and inches, yards and feet, pounds a
 lesson: Customary length and conversion tables | 4.MD.A.1
 practice:
 num1: How many inches are in 1 foot? | 12
-hint: Look at a 12-inch ruler.
+hint: Count the inch marks on a ruler that is 1 foot long.
 num1: How many feet are in 1 yard? | 3
 hint: Think about a yardstick and a 1-foot ruler.
 num2: How many inches are in 5 feet? | 60
@@ -1032,7 +1032,7 @@ sa2: Ray says 3 feet = 36 feet because 3 x 12 = 36. Explain his mistake. | 3 fee
 lesson: Converting weight, liquid volume and time | 4.MD.A.1
 practice:
 num1: How many ounces are in 1 pound? | 16
-hint: A pound is a larger unit made of 16 smaller units.
+hint: A stick of butter is 4 ounces, and a 1-pound box holds 4 sticks.
 num2: How many cups are in 1 quart? | 4
 hint: 1 quart = 2 pints and 1 pint = 2 cups.
 num2: How many ounces are in 3 pounds? | 48
@@ -1099,7 +1099,7 @@ sa2: Lu says 1/2 hour is 50 minutes because half of 100 is 50. Explain her mista
 
 lesson: Elapsed time and time conversions in word problems | 4.MD.A.2, 4.MD.A.1
 practice:
-num2: A movie is 2 hours 15 minutes long. How many minutes is that? | 135
+num2: A movie is 1 hour 50 minutes long. How many minutes is that? | 110
 hint: 1 hour is 60 minutes.
 num2: A train ride starts at 9:45 a.m. and ends at 1:20 p.m. How many minutes long is the ride? | 215
 hint: 9:45 to 12:45 is 3 hours. 12:45 to 1:20 is 35 minutes.
