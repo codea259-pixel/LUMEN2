@@ -12367,10 +12367,13 @@ const _rMw=render;render=function(){let ch=0;ORDER.forEach(k=>{if(S[k]&&S[k].mas
 
 /* Owner: daily Lumi AI tutor use (operations: daily usage monitoring) */
 let OUSE=null;
-const _ofPk=O.flags;O.flags=function(){if(OUSE===null){OUSE=[];if(!BOOT.fb&&!BOOT.local)api('GET','/api/owner/usage').then(r=>{OUSE=r.days||[];r2()}).catch(()=>{})}
-  const tot=OUSE.slice(0,7).reduce((a,d)=>a+d.n,0);
-  return _ofPk()+`<h3 style="margin-top:18px">Lumi AI tutor use</h3><p class="sol">Each learner can send Lumi up to 30 messages a day. ${BOOT.fb?'On this site Lumi uses its built-in guiding questions, so no AI messages are sent.':OUSE.length?`Last 7 days: <b>${tot}</b> messages.`:'No AI messages yet.'}</p>
-  ${OUSE.length?`<div class="tbl"><table class="vs"><tr><th>Day</th><th>Messages</th></tr>${OUSE.map(d=>`<tr><td>${esc(d.day)}</td><td>${d.n}</td></tr>`).join('')}</table></div>`:''}`};
+/* the usage numbers arrive after the page is drawn: update only their own section, so values the owner is typing
+   elsewhere on the page (play time, flags) are not redrawn back to the saved ones */
+function ouseHtml(){const tot=OUSE.slice(0,7).reduce((a,d)=>a+d.n,0);
+  return `<h3 style="margin-top:18px">Lumi AI tutor use</h3><p class="sol">Each learner can send Lumi up to 30 messages a day. ${BOOT.fb?'On this site Lumi uses its built-in guiding questions, so no AI messages are sent.':OUSE.length?`Last 7 days: <b>${tot}</b> messages.`:'No AI messages yet.'}</p>
+  ${OUSE.length?`<div class="tbl"><table class="vs"><tr><th>Day</th><th>Messages</th></tr>${OUSE.map(d=>`<tr><td>${esc(d.day)}</td><td>${d.n}</td></tr>`).join('')}</table></div>`:''}`}
+const _ofPk=O.flags;O.flags=function(){if(OUSE===null){OUSE=[];if(!BOOT.fb&&!BOOT.local)api('GET','/api/owner/usage').then(r=>{OUSE=r.days||[];const el=$('ouse');if(el)el.innerHTML=ouseHtml()}).catch(()=>{})}
+  return _ofPk()+`<div id="ouse">${ouseHtml()}</div>`};
 
 /* Co-op Class Quest: learners see their class's shared goal, never a ranking */
 const questCard=c=>{const q=c.quest;if(!q)return '';const u=q.kind==='stars'?'mastery stars':'gems',pc=Math.min(100,q.have/q.goal*100);
