@@ -76,7 +76,7 @@ def _counts():
     LJ = _j.load(open(os.path.join(R, 'public', 'lessons.json'), encoding='utf-8'))
     extra = [l for l in LJ['lessons'] if '-x' in l['id']]
     nl += len(extra); nq += sum(len(l['it']) for l in extra)
-    for name in ('index.html', 'pitch.html'):
+    for name in ('index.html', 'pitch.html', 'about.html'):
         p = os.path.join(R, 'public', name); t = open(p, encoding='utf-8').read()
         t2 = _re.sub(r'<b>[\d,]+</b>((?:</?span>|\s)*)lessons', lambda m: f'<b>{nl:,}</b>' + m.group(1) + 'lessons', t)
         t2 = _re.sub(r'<b>[\d,]+</b>((?:</?span>|\s)*)practice questions', lambda m: f'<b>{nq:,}</b>' + m.group(1) + 'practice questions', t2)
@@ -147,7 +147,7 @@ open(os.path.join(root, 'app.html'), 'w', encoding='utf-8').write(h)
 open(os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(open(os.path.join(root, 'public', 'index.html'), encoding='utf-8').read())
 open(os.path.join(root, '.nojekyll'), 'w').close()
 # Next Level's Cipher checks guesses against this word list (fetched only when the puzzle opens)
-for _img in ('arcade-map.jpg', 'hero-map.jpg', 'pitch.html', 'bose-academy-for-schools.pptx', 'bose-academy-for-schools.pdf', 'bose-academy-for-schools.odp', 'schools-deck.jpg', 'dpa.html', '.well-known/security.txt', 'lessons.json'):
+for _img in ('arcade-map.jpg', 'hero-map.jpg', 'pitch.html', 'bose-academy-for-schools.pptx', 'bose-academy-for-schools.pdf', 'bose-academy-for-schools.odp', 'schools-deck.jpg', 'dpa.html', 'about.html', '.well-known/security.txt', 'lessons.json'):
     os.makedirs(os.path.dirname(os.path.join(root, _img)) or root, exist_ok=True)
     open(os.path.join(root, _img), 'wb').write(open(os.path.join(root, 'public', _img), 'rb').read())
 open(os.path.join(root, 'words5.txt'), 'w', encoding='utf-8').write(open(os.path.join(root, 'public', 'words5.txt'), encoding='utf-8').read())

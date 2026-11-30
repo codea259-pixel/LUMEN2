@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About Bose Academy</title>
+<meta name="description" content="Bose Academy was created by Arin Bose, age 11, and is sponsored by Get Briefed LLC. Free learning for Pre-K to grade 12, with no ads.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14123A;--ink:#1B1A3A;--mute:#5A5F7D;--gold:#F2A900;--gold2:#FFD34D;--mint:#3DD9B4;--paper:#FFF9EE;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2A1A00;box-shadow:0 6px 0 #A36F00,0 12px 30px rgba(242,169,0,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+
+/* the whole About section fits on the first screen */
+.about{position:relative;color:#fff;background:var(--night);overflow:hidden;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.about .map{position:absolute;inset:0;background:url(hero-map.jpg) 62% 40%/cover no-repeat;filter:saturate(1.1) brightness(.75);z-index:-2}
+.about:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,18,58,.97) 0%,rgba(20,18,58,.88) 45%,rgba(20,18,58,.45) 100%)}
+header.top{display:flex;align-items:center;gap:20px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px "Bricolage Grotesque",sans-serif}
+.logo svg{width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(255,211,77,.6))}
+header nav{flex:1;display:flex;gap:22px;justify-content:flex-end}
+header nav a{text-decoration:none;font-weight:700;opacity:.85}header nav a:hover{opacity:1;color:var(--gold2)}
+.sign{text-decoration:none;font-weight:700;padding:9px 18px;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.about .body{flex:1;display:flex;align-items:center;padding:clamp(8px,3vh,40px) 0}
+.eyebrow{display:inline-block;font-weight:700;color:var(--gold2);letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin-bottom:12px}
+.about h1{font-size:clamp(34px,5.6vw,64px);max-width:15ch}
+.about h1 em{font-style:normal;color:var(--gold2)}
+.about .lede{font-size:clamp(17px,1.7vw,21px);max-width:58ch;margin:16px 0 0;color:#E9E7FF}
+.sponsor{margin-top:clamp(16px,3vh,28px);max-width:620px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,211,77,.45)}
+.sponsor b{color:var(--gold2)}
+.sponsor p{margin:4px 0 0;font-size:16px;color:#DCD9F5}
+.cue{text-align:center;padding:10px 0 18px;font-weight:700;text-decoration:none;color:#E9E7FF;display:block}
+.cue span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.cue span{animation:none}html{scroll-behavior:auto}}
+
+/* what Arin built */
+.built{padding:72px 0 40px}
+.built h2,.enter h2{font-size:clamp(30px,4vw,44px)}
+.built .sub{color:var(--mute);margin:10px 0 28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border-radius:20px;padding:20px 22px;box-shadow:0 2px 0 rgba(20,18,58,.06),0 10px 30px rgba(20,18,58,.08)}
+.card h3{font-size:22px;margin:4px 0 6px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.card .big{font:800 34px "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.card .ic{font-size:28px}
+
+/* enter Bose Academy */
+.enter{margin:40px 0 0;padding:72px 0;background:var(--night);color:#fff;text-align:center}
+.enter p{color:#E9E7FF;max-width:52ch;margin:14px auto 28px}
+.enter .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+footer{padding:28px 0 36px;color:var(--mute);font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}
+footer nav a{font-weight:700;color:var(--ink)}
+@media (max-height:720px){header.top{padding:10px 0}.about h1{font-size:clamp(30px,4.2vw,46px)}.about .lede{font-size:17px;margin-top:10px}.sponsor{padding:12px 16px;margin-top:14px}.sponsor p{font-size:15px}.cue{padding:4px 0 10px}}
+@media (max-width:720px){header nav{display:none}.sign{margin-left:auto}.about:after{background:rgba(20,18,58,.86)}body{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<section class="about" aria-labelledby="t">
+  <div class="map" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="index.html" aria-label="Bose Academy home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="#FFD34D"/><g stroke="#FFD34D" stroke-width="3" stroke-linecap="round"><path d="M20 2v5M20 33v5M2 20h5M33 20h5M7 7l3.5 3.5M29.5 29.5L33 33M7 33l3.5-3.5M29.5 10.5L33 7"/></g><circle cx="16" cy="18" r="1.6" fill="#14123A"/><circle cx="24" cy="18" r="1.6" fill="#14123A"/><path d="M15.5 23q4.5 4 9 0" stroke="#14123A" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Bose Academy</a>
+      <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#how">How it works</a><a href="pitch.html">For schools</a></nav>
+      <a class="sign" href="app.html">Sign in</a>
+    </header>
+  </div>
+  <div class="body"><div class="wrap">
+    <span class="eyebrow">About Bose Academy</span>
+    <h1 id="t">Created by an <span style="white-space:nowrap">11-year-old.</span> <em>Free for every learner.</em></h1>
+    <p class="lede">Bose Academy was created by <b>Arin Bose</b>, age 11, with family support. It started with one idea: every learner deserves a patient tutor that asks good questions instead of handing over answers, and it should be free for everyone, with no ads, ever.</p>
+    <div class="sponsor">
+      <b>Proudly sponsored by Get Briefed LLC</b>
+      <p>Get Briefed LLC, owned by Gourab Basu, operates Bose Academy and pays for running it, so learning stays free. It uses learners' information only to run Bose Academy, never for advertising or for sale.</p>
+    </div>
+  </div></div>
+  <a class="cue" href="#built">See what Arin built <span aria-hidden="true">↓</span></a>
+</section>
+
+<section class="built" id="built" aria-labelledby="b">
+  <div class="wrap">
+    <h2 id="b">What Arin built</h2>
+    <p class="sub">A complete learning platform for Pre-K to grade 12, made so that thinking matters more than answers.</p>
+    <div class="grid">
+      <div class="card"><div class="big"><b>2,306</b> lessons</div><p>Short, step-by-step lessons in math, reading and writing, science, social studies, computer science, money and Spanish.</p></div>
+      <div class="card"><div class="big"><b>36,003</b> practice questions</div><p>Adaptive practice that meets each learner where they are, with spaced review so skills last.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">💡</div><h3>Lumi, a tutor that asks</h3><p>Hints that guide thinking with good questions, instead of handing over answers.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">🏝️</div><h3>An island of games</h3><p>Every right answer powers learning games, with healthy daily play-time limits.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">🏫</div><h3>Free tools for teachers</h3><p>Classes, assignments, quizzes and progress at a glance, all free for schools.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">🔒</div><h3>Private and safe</h3><p>No ads and no selling of data. Built to protect children's privacy. <a href="privacy.html#parents">Read the parent summary</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="enter" id="enter" aria-labelledby="e">
+  <div class="wrap">
+    <h2 id="e">Enter Bose Academy for learning</h2>
+    <p>Pick your grade, open a skill and start learning with Lumi. It is free for every learner, teacher and school.</p>
+    <div class="row"><a class="btn" href="app.html#signup">Enter Bose Academy →</a><a class="btn ghost" href="app.html">I already have an account</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Site"><a href="index.html">Home</a><a href="privacy.html">Privacy policy</a><a href="privacy.html#parents">Parent summary</a><a href="terms.html">Terms of service</a><a href="accessibility.html">Accessibility</a><a href="dpa.html">For districts</a></nav>
+  Bose Academy is an independent educational project created by Arin Bose (age 11), operated and sponsored by Get Briefed LLC, and is not affiliated with Bose Corporation. It does not use the Bose logo or any audio-related branding.
+</div></footer>
+</body>
+</html>
