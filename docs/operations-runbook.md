@@ -1,5 +1,7 @@
 # Operations runbook
 
+Bose Academy is operated and sponsored by Get Briefed LLC, owned by the responsible adult. Legal letters, contracts and privacy requests go to the LLC.
+
 What to do, and who does it, for the things the November 2026 independent review said a small, minor-led project
 must be ready for. The responsible adult (named in `tools/legal/legal.json` and on the privacy policy) handles
 everything here. The creator, who is a minor, never answers legal, privacy or payment matters. This is practical

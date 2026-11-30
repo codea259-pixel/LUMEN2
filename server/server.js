@@ -365,7 +365,7 @@ route('GET', '/api/owner/backup', c => { need(c, c.u.role === 'owner'); const da
   data.users = data.users.map(({ hash, salt, ...u }) => u); return { app: 'Bose Academy', kind: 'server', exported: new Date().toISOString(), data }; });
 // Reported mistakes in questions: what was reported and why, never who reported it. The owner marks each one fixed or
 // not a mistake; the owner console shows how long fixes take.
-const CONSENT_POLICY = '2026-11-28';
+const CONSENT_POLICY = '2026-11-30';
 const REPORT_WHY = ['wrong answer', 'confusing', 'typo', 'other'];
 route('POST', '/api/reports', c => { need(c); limit('rp' + c.u.id, 20, 864e5);
   const ref = str(c.body.ref, 2, 80), q = str(c.body.q, 2, 400), why = String(c.body.why || ''); if (S('block').some(b => b && new RegExp('\\b' + b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(q))) throw new E(400, 'Could not send the report.');

@@ -159,7 +159,7 @@ missing = [k for k in ('operator', 'email', 'address', 'phone') if not str(L.get
 val = lambda k, what: _html.escape(str(L[k]).strip()) if str(L.get(k, '')).strip() else f'<mark class="todo">[{what} to be added]</mark>'
 for name in ('privacy.html', 'terms.html', 'accessibility.html'):
     t = open(os.path.join(D, 'legal', name), encoding='utf-8').read()
-    for k, v in {'CSS': css, 'OPERATOR': val('operator', 'name'), 'EMAIL': val('email', 'email'), 'ADDRESS': val('address', 'mailing address'),
+    for k, v in {'CSS': css, 'OPERATOR': val('operator', 'name'), 'COMPANY': val('company', 'company name'), 'EMAIL': val('email', 'email'), 'ADDRESS': val('address', 'mailing address'),
                  'PHONE': val('phone', 'phone number'), 'UPDATED': _html.escape(L.get('updated', '')), 'CREATOR': _html.escape(L.get('creator', '') or 'a young student with family support'), 'YEAR': str(datetime.date.today().year)}.items():
         t = t.replace('{{' + k + '}}', v)
     if '{{' in t: sys.exit(f'{name}: unknown placeholder {t[t.index("{{"):t.index("{{")+20]}')
