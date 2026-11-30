@@ -26,14 +26,7 @@ owner's decision; revisit it if any letter arrives.
 ## 2. Continuity: if the responsible adult is unavailable
 Write these down and keep them offline, for example printed in a safe place:
 
-- **Accounts the site depends on:**
-  - the domain registrar for bose.academy;
-  - GitHub (the repository and Pages);
-  - Firebase (Google account);
-  - Stripe (payments);
-  - the contact email.
-- **Recovery for each account:** two-factor sign-in is on, and the recovery codes are stored with this list.
-- **A second trusted adult** who knows where the list is and may act if the responsible adult can't. Before school contracts, consider making this formal, for example as an LLC member or a written authority.
+- **Accounts, recovery codes and the second trusted adult:** see section 7, *Help: the continuity list*. The real details go on the private form, never in this public file.
 - **Where the backups are:** Owner console → Backup, weekly. Keep the last four files in a private folder.
 - **If the site must pause:**
   - stop new sign-ups in Firebase console → Authentication → Settings → User actions;
@@ -72,4 +65,37 @@ For example a leaked password, a wrong database rule, a lost backup file, or som
 | Weekly | Open the Owner console. Opening it once a day removes unanswered parent requests after 14 days and consent records after 3 years; the "Remove unanswered requests" button does the same at any time. Owner console → Parent permission → "Sign-ins left to remove": delete each listed user ID in Firebase console → Authentication, then press Done. (Once the Cloud Function in `functions/` is deployed, it does this automatically; see the README.) The privacy policy promises this within 7 days. Owner console → ⚑ Reports: fix real mistakes, aiming for 2 days. Owner console → Backup. |
 | Monthly | Run the `guardian` agent over the last month's changes. Check `python3 tools/coverage.py`. Read the Community moderation queue. |
 | Every 3 months | Try the parent-permission flow yourself with a test account, from sign-up to the parent's yes to deleting the account. Make sure the published Firebase rules match `firestore.rules`. |
-| Yearly | Owner console → Parent permission → delete under-13 accounts unused for 2 years. Review the privacy policy, terms, DPA and accessibility statement. Update the continuity list. Consider an outside security review if usage has grown a lot. |
+| Yearly | Check the continuity list (section 7). Owner console → Parent permission → delete under-13 accounts unused for 2 years. Review the privacy policy, terms, DPA and accessibility statement. Update the continuity list. Consider an outside security review if usage has grown a lot. |
+
+## 7. Help: the continuity list
+**This file is public:** anyone can read it on GitHub and at bose.academy/docs/. So the real details are never written here. That means where the recovery codes are kept, sign-in names, and the second trusted adult's name and phone. Fill them in on the private printable form, **Bose Academy continuity list**, which Claude prepared outside the repository. Keep the filled-in copy on paper or in a password manager, somewhere the second trusted adult knows about. Never commit it, email it unencrypted or photograph it into a shared album.
+
+### The accounts Bose Academy depends on
+| Account | What it is for | If it is lost |
+|---|---|---|
+| Domain registrar for bose.academy | The site's address; renews yearly | The site goes offline when the domain expires. Note the renewal date. |
+| GitHub (the repository) | All code and content; GitHub Pages serves bose.academy; the weekly checks run here | No changes can be published. |
+| Google account that owns Firebase | Sign-in, the database, the security rules; the owner Gmail is also the site's owner account | Nobody can run the Owner console, answer parents or delete data. |
+| Stripe | Membership payments (optional) | Payments stop; refunds can't be made. |
+| Contact email (the one on the privacy policy) | Parents, schools, legal and privacy requests | Requests go unanswered. The policy promises a reply within 45 days. |
+| Get Briefed LLC records | The company that is legally responsible: state filings and the registered agent | Contracts and legal notices can't be handled. |
+
+### For each account, write down on the private form
+1. The sign-in name (never the password; that belongs in a password manager).
+2. The two-factor method, for example a phone app or a security key.
+3. **Where the recovery codes are kept.**
+4. Renewal or billing dates.
+
+### The second trusted adult
+Write down, on the private form only:
+- their name and phone;
+- that they know where the form and the recovery codes are;
+- what they may do: pause the site, answer parents and schools, renew the domain.
+
+Gourab Basu, as owner of Get Briefed LLC, decides who this is. A written note of that authority, kept with the LLC's records, makes it formal.
+
+### Check it
+Once a year, alongside the yearly checklist above, make sure that:
+- every sign-in on the form still works;
+- the recovery codes are still where the form says;
+- the second trusted adult still agrees to the role.
