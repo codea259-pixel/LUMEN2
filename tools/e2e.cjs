@@ -88,7 +88,7 @@ const errs = [];
   await bad.waitForFunction(() => document.getElementById('ae').textContent); step('bad login: ' + await bad.textContent('#ae'));
 
   // Privacy policy, terms and footer links
-  const lg = await mk(); await lg.goto(B + '/privacy.html'); step('privacy policy: ' + await lg.textContent('h1') + ', operator named: ' + (await lg.textContent('#who + p + p')).includes('Gourab Basu'));
+  const lg = await mk(); await lg.goto(B + '/privacy.html'); step('privacy policy: ' + await lg.textContent('h1') + ', operator named: ' + (await lg.textContent('#who + p + p')).includes(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'legal', 'legal.json'), 'utf8')).operator));
   await lg.goto(B + '/terms.html'); step('terms: ' + await lg.textContent('h1'));
   await lg.goto(B + '/'); step('landing page footer: ' + (await lg.$$eval('footer nav a', a => a.map(x => x.textContent))).join(', ') + '; not affiliated: ' + /not affiliated with, endorsed by or connected to Bose Corporation/.test(await lg.textContent('#about')));
   step('app footer: ' + (await q0footer()));

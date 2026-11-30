@@ -92,7 +92,7 @@ Write down, on the private form only:
 - that they know where the form and the recovery codes are;
 - what they may do: pause the site, answer parents and schools, renew the domain.
 
-Gourab Basu, as owner of Get Briefed LLC, decides who this is. A written note of that authority, kept with the LLC's records, makes it formal.
+The owner of Get Briefed LLC decides who this is. A written note of that authority, kept with the LLC's records, makes it formal.
 
 ### Check it
 Once a year, alongside the yearly checklist above, make sure that:
